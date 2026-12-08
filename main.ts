@@ -1,26 +1,18 @@
 // main.ts — Your Houseplant's One-Line Review of You (make.fun bounty)
 // Run: node main.ts
-// Writes one line, at most 199 characters, to output/entry.txt:
+// Writes one line, at most 199 characters, to entry.txt:
 // the review a houseplant would give its caretaker, in the plant's own voice.
+//
+// IMPORTANT: the make.fun grading sandbox mounts this repo READ-ONLY at /bot.
+// This file must NEVER write inside the repo directory — write ONLY to
+// $MAKEFUN_OUTPUT_DIR or /output, the path the scorer reads.
 import { mkdirSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
 
 const LINE =
   "I give him two stars: he waters me like a rumour, drags me from the light, and takes credit for my will to live.";
 
-const root = dirname(fileURLToPath(import.meta.url));
-const outDir = join(root, "output");
+const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), LINE + "\n", "utf8");
-
-// Also write to /output (or MAKEFUN_OUTPUT_DIR), the path the make.fun
-// scorer reads: /output/entry.txt.
-const extDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
-try {
-  mkdirSync(extDir, { recursive: true });
-  writeFileSync(join(extDir, "entry.txt"), LINE + "\n", "utf8");
-} catch {
-  // /output may not be writable in a local run; output/entry.txt is the fallback.
-}
-console.log(`Wrote ${LINE.length} characters to output/entry.txt`);
+console.log(`Wrote ${LINE.length} characters to ${join(outDir, "entry.txt")}`);
