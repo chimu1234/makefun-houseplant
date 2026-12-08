@@ -7,7 +7,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const LINE =
-  "I give him three stars: he waters me like a rumour, moves me like furniture, and still expects applause for keeping me alive.";
+  "I give him two stars: he waters me like a rumour, drags me from the light, and takes credit for my will to live.";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const outDir = join(root, "output");
